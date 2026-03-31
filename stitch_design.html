@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ITL | The Kinetic Architect - Logistics Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#d32f16",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#41474f",
+              "surface-container": "#eeeeee",
+              "on-secondary-fixed-variant": "#474747",
+              "inverse-on-surface": "#f0f1f1",
+              "surface-container-high": "#e8e8e8",
+              "tertiary-fixed-dim": "#c1c7d0",
+              "surface-bright": "#f9f9f9",
+              "secondary": "#5e5e5e",
+              "surface-dim": "#dadada",
+              "surface-variant": "#e2e2e2",
+              "tertiary": "#52585f",
+              "on-surface-variant": "#5c403b",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#ffb4a6",
+              "on-primary-container": "#fff1ee",
+              "on-background": "#1a1c1c",
+              "surface-container-highest": "#e2e2e2",
+              "primary": "#ad1500",
+              "background": "#f9f9f9",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#6a7078",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#ffb4a6",
+              "surface-container-low": "#f3f3f4",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed": "#dde3ec",
+              "surface": "#f9f9f9",
+              "error-container": "#ffdad6",
+              "outline-variant": "#e5beb6",
+              "on-surface": "#1a1c1c",
+              "on-primary-fixed": "#3f0300",
+              "primary-fixed": "#ffdad3",
+              "on-secondary-container": "#646464",
+              "outline": "#906f69",
+              "on-primary-fixed-variant": "#8f1000",
+              "inverse-surface": "#2f3131",
+              "secondary-fixed-dim": "#c6c6c6",
+              "surface-tint": "#ba1b03",
+              "on-error": "#ffffff",
+              "on-secondary-fixed": "#1b1b1b",
+              "on-tertiary-container": "#eff4fe",
+              "on-secondary": "#ffffff",
+              "secondary-container": "#e2e2e2",
+              "secondary-fixed": "#e2e2e2",
+              "on-tertiary-fixed": "#161c23"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+        }
+        .technical-label {
+            font-family: 'Work Sans', sans-serif;
+        }
+        .diagonal-accent {
+            background: linear-gradient(45deg, transparent 48%, #D32F16 48%, #D32F16 52%, transparent 52%);
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-[#1A1C1C] fixed top-0 left-0 right-0 z-50 border-b-4 border-[#D32F16] flex justify-between items-center w-full px-10 py-6 max-w-full">
+<div class="flex items-center gap-12">
+<div class="text-[#D32F16] font-black text-3xl tracking-tighter">ITL</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-[#D32F16] border-b-4 border-[#D32F16] pb-1 font-black uppercase tracking-tighter text-sm" href="#">Network</a>
+<a class="text-[#1A1C1C] dark:text-white font-medium hover:bg-[#D32F16] hover:text-white transition-colors duration-75 uppercase tracking-tighter text-sm px-2" href="#">Rail</a>
+<a class="text-[#1A1C1C] dark:text-white font-medium hover:bg-[#D32F16] hover:text-white transition-colors duration-75 uppercase tracking-tighter text-sm px-2" href="#">Road</a>
+<a class="text-[#1A1C1C] dark:text-white font-medium hover:bg-[#D32F16] hover:text-white transition-colors duration-75 uppercase tracking-tighter text-sm px-2" href="#">Air</a>
+<a class="text-[#1A1C1C] dark:text-white font-medium hover:bg-[#D32F16] hover:text-white transition-colors duration-75 uppercase tracking-tighter text-sm px-2" href="#">Maritime</a>
+<a class="text-[#1A1C1C] dark:text-white font-medium hover:bg-[#D32F16] hover:text-white transition-colors duration-75 uppercase tracking-tighter text-sm px-2" href="#">Logistics</a>
+</nav>
+</div>
+<div class="flex gap-4">
+<button class="bg-[#1A1C1C] text-white px-6 py-2 font-black uppercase tracking-tighter text-sm hover:bg-[#D32F16] transition-all active:scale-95">TRACKING</button>
+<button class="bg-[#D32F16] text-white px-6 py-2 font-black uppercase tracking-tighter text-sm hover:bg-[#1A1C1C] transition-all active:scale-95">GET QUOTE</button>
+</div>
+</header>
+<main class="pt-24">
+<!-- Hero Section: Marketplace Style -->
+<section class="min-h-[870px] grid grid-cols-1 lg:grid-cols-12">
+<div class="lg:col-span-7 bg-white p-10 lg:p-20 flex flex-col justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 diagonal-accent opacity-20"></div>
+<h1 class="font-black text-6xl md:text-8xl text-[#1A1C1C] leading-[0.9] uppercase tracking-tighter mb-8">
+                    KINETIC<br/><span class="text-[#D32F16]">PRECISION.</span>
+</h1>
+<p class="font-['Work_Sans'] text-xl text-secondary max-w-xl mb-12 uppercase tracking-wide">
+                    The architectural backbone of global commerce. Real-time routing, instant quoting, and industrial-scale execution.
+                </p>
+<!-- Quote Platform Tool -->
+<div class="bg-surface-container-low p-8 border-l-8 border-[#D32F16]">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-secondary">Origin</label>
+<div class="bg-white p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#D32F16]">location_on</span>
+<input class="w-full border-none focus:ring-0 font-['Work_Sans'] text-sm uppercase" placeholder="PORT OR CITY" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-secondary">Destination</label>
+<div class="bg-white p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#D32F16]">flag</span>
+<input class="w-full border-none focus:ring-0 font-['Work_Sans'] text-sm uppercase" placeholder="PORT OR CITY" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-secondary">Cargo Type</label>
+<select class="bg-white p-4 border-none focus:ring-0 font-['Work_Sans'] text-sm uppercase">
+<option>20' DRY CONTAINER</option>
+<option>40' HC CONTAINER</option>
+<option>LESS THAN CONTAINER</option>
+</select>
+</div>
+</div>
+<button class="w-full mt-6 bg-[#D32F16] text-white py-5 font-black uppercase text-xl tracking-tighter hover:bg-[#1A1C1C] transition-all">CALCULATE FREIGHT COST</button>
+</div>
+</div>
+<div class="lg:col-span-5 bg-[#1A1C1C] relative min-h-[400px]">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 mix-blend-luminosity" data-alt="dramatic industrial shipyard at dusk with massive container cranes reaching into a dark sky and rows of shipping containers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbE9HK9DiXxf1qzYmuZKDxrYMbR7kI92WKqYioTmPeg7b2COSvm-qj3m02ioIDUMI4pzqwvo8oXcq1Lzs1WaOUy4yitN7tdm-EJNfeBXs3yLbKlnqIs-cMFsBHEoOjg2017I-271LaEZbxZwIk3A-L0-eq1ckEDse90UTJ_OraS8ESn2Fs_ks48vNsFy4G1G0AVmRukO9iN2sYOatu1YOytZvM11jX9jkob_r-LCf8UVjsBlHheeLfn9VGb3XAAH3kscYnifHzHuE"/>
+<div class="absolute bottom-10 left-10 right-10">
+<div class="bg-white/10 backdrop-blur-md p-6 border-l-4 border-[#D32F16] text-white">
+<div class="font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-[#D32F16] mb-2">Live Network Update</div>
+<div class="text-2xl font-black uppercase tracking-tighter">Rotterdam Terminal Efficiency +14%</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Strip -->
+<section class="bg-[#1A1C1C] py-12 px-10 border-y-4 border-[#D32F16]">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+<div class="text-center md:text-left">
+<div class="text-[#D32F16] text-5xl font-black tracking-tighter">120+</div>
+<div class="font-['Work_Sans'] text-xs text-white/60 uppercase tracking-widest mt-2">Active Countries</div>
+</div>
+<div class="text-center md:text-left">
+<div class="text-white text-5xl font-black tracking-tighter">99.9%</div>
+<div class="font-['Work_Sans'] text-xs text-white/60 uppercase tracking-widest mt-2">Reliability Rating</div>
+</div>
+<div class="text-center md:text-left">
+<div class="text-[#D32F16] text-5xl font-black tracking-tighter">4.2M</div>
+<div class="font-['Work_Sans'] text-xs text-white/60 uppercase tracking-widest mt-2">TEU Annual Vol.</div>
+</div>
+<div class="text-center md:text-left">
+<div class="text-white text-5xl font-black tracking-tighter">24/7</div>
+<div class="font-['Work_Sans'] text-xs text-white/60 uppercase tracking-widest mt-2">NOC Operations</div>
+</div>
+</div>
+</section>
+<!-- Modular Services Grid -->
+<section class="py-24 px-10 bg-white">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-2xl">
+<span class="font-['Work_Sans'] text-sm font-bold uppercase tracking-[0.3em] text-[#D32F16]">Service Infrastructure</span>
+<h2 class="text-6xl font-black uppercase tracking-tighter mt-4 leading-none text-[#1A1C1C]">Global Intermodal Solutions.</h2>
+</div>
+<div class="font-['Work_Sans'] text-xs uppercase tracking-widest text-secondary font-medium">
+                        [ SCALABLE ARCHITECTURE ]
+                    </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+<!-- Service Card 1 -->
+<div class="group bg-surface-container-low p-10 hover:bg-[#1A1C1C] transition-colors duration-200">
+<span class="material-symbols-outlined text-4xl text-[#D32F16] group-hover:text-white mb-8">train</span>
+<h3 class="text-3xl font-black uppercase tracking-tighter mb-4 group-hover:text-white transition-colors">Rail Container Transportation</h3>
+<p class="font-['Work_Sans'] text-sm text-secondary group-hover:text-white/70 mb-8 leading-relaxed">
+                            Cross-continental heavy-load corridors connecting major industrial hubs with zero-latency scheduling.
+                        </p>
+<a class="inline-flex items-center gap-2 font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-[#D32F16] border-b-2 border-[#D32F16] pb-1" href="#">
+                            Technical Specs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card 2 -->
+<div class="group bg-surface-container-low p-10 hover:bg-[#1A1C1C] transition-colors duration-200">
+<span class="material-symbols-outlined text-4xl text-[#D32F16] group-hover:text-white mb-8">local_shipping</span>
+<h3 class="text-3xl font-black uppercase tracking-tighter mb-4 group-hover:text-white transition-colors">Road Logistics &amp; Drayage</h3>
+<p class="font-['Work_Sans'] text-sm text-secondary group-hover:text-white/70 mb-8 leading-relaxed">
+                            Precision last-mile delivery and regional hauling utilizing the industry's most modern fleet assets.
+                        </p>
+<a class="inline-flex items-center gap-2 font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-[#D32F16] border-b-2 border-[#D32F16] pb-1" href="#">
+                            Technical Specs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Service Card 3 -->
+<div class="group bg-surface-container-low p-10 hover:bg-[#1A1C1C] transition-colors duration-200">
+<span class="material-symbols-outlined text-4xl text-[#D32F16] group-hover:text-white mb-8">flight_takeoff</span>
+<h3 class="text-3xl font-black uppercase tracking-tighter mb-4 group-hover:text-white transition-colors">International Air Freight</h3>
+<p class="font-['Work_Sans'] text-sm text-secondary group-hover:text-white/70 mb-8 leading-relaxed">
+                            Priority cargo solutions for time-critical assets. Global reach with Tier-1 carrier priority.
+                        </p>
+<a class="inline-flex items-center gap-2 font-['Work_Sans'] text-xs font-bold uppercase tracking-widest text-[#D32F16] border-b-2 border-[#D32F16] pb-1" href="#">
+                            Technical Specs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-24 px-10 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+<div>
+<h2 class="text-5xl font-black uppercase tracking-tighter mb-12 text-[#1A1C1C]">The ITL Manifest Flow.</h2>
+<div class="space-y-16">
+<!-- Step 1 -->
+<div class="flex gap-8 group">
+<div class="text-4xl font-black text-[#D32F16] opacity-30 group-hover:opacity-100 transition-opacity">01</div>
+<div>
+<h4 class="text-2xl font-black uppercase tracking-tighter mb-2">Digital Integration</h4>
+<p class="font-['Work_Sans'] text-sm text-secondary leading-relaxed uppercase tracking-tight">Sync your inventory or shipment data directly into the ITL architecture via API or Portal.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-8 group">
+<div class="text-4xl font-black text-[#D32F16] opacity-30 group-hover:opacity-100 transition-opacity">02</div>
+<div>
+<h4 class="text-2xl font-black uppercase tracking-tighter mb-2">Algorithmic Routing</h4>
+<p class="font-['Work_Sans'] text-sm text-secondary leading-relaxed uppercase tracking-tight">Our kinetic engine calculates the optimal pathing based on cost, carbon, and clock-speed.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-8 group">
+<div class="text-4xl font-black text-[#D32F16] opacity-30 group-hover:opacity-100 transition-opacity">03</div>
+<div>
+<h4 class="text-2xl font-black uppercase tracking-tighter mb-2">Kinetic Execution</h4>
+<p class="font-['Work_Sans'] text-sm text-secondary leading-relaxed uppercase tracking-tight">Real-time GPS tracking and milestone automation ensure the freight never halts.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative bg-white p-2">
+<img class="w-full aspect-square object-cover grayscale" data-alt="abstract top-down view of organized industrial warehouse storage with bright orange highlights and metallic structures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOIy0fRSFfhYI9CWK3jeSoV0ZReXqe4vhJHTAoR2EVFCwJJzBAxRVEpB5y9KRYIsfLkJMI_7RFzUGl7F4XM2cgBKAlUfFERLsO6oDT5Xff4vPu9SaORc4jGT8buagL3CwMspk8es0uAjzPOj4uLga-kxDZ_PZDHv4naFXKQlyb5F287mv3FYmiKEhjfheSvRkpUlVyFTpzj2BHRYOHd5R5QMtdbs7EtAcW_iapx93u5CoUkG7z-dWgbBwBNpNHQibz0LAZ689SgOk"/>
+<div class="absolute inset-0 border-[16px] border-[#D32F16] -m-4 pointer-events-none opacity-50"></div>
+<div class="absolute -bottom-8 -right-8 bg-[#D32F16] text-white p-12 font-black text-4xl uppercase tracking-tighter leading-none hidden md:block">
+                            TRANSFORMING<br/>THE MARKET
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Manifest Data Table / Platform Look -->
+<section class="py-24 px-10 bg-white">
+<div class="max-w-7xl mx-auto overflow-x-auto">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-3xl font-black uppercase tracking-tighter">Live Freight Manifest</h3>
+<div class="bg-surface-container-low px-4 py-2 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 bg-[#D32F16] animate-pulse rounded-full"></span> SYSTEM ONLINE
+                    </div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#D32F16] text-white">
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Route ID</th>
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Origin</th>
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Destination</th>
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Transit Time</th>
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Reliability Index</th>
+<th class="p-4 font-['Work_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">Action</th>
+</tr>
+</thead>
+<tbody class="font-['Work_Sans'] text-xs font-medium uppercase text-secondary">
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-bold text-[#1A1C1C]">ITL-992-RAIL</td>
+<td class="p-6">Shanghai Terminal</td>
+<td class="p-6">Duisburg Hub</td>
+<td class="p-6">14 Days</td>
+<td class="p-6 text-[#D32F16]">98.4%</td>
+<td class="p-6"><button class="text-[#D32F16] font-bold border-b-2 border-[#D32F16]">RESERVE SLOT</button></td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-bold text-[#1A1C1C]">ITL-104-AIR</td>
+<td class="p-6">Frankfurt Intl</td>
+<td class="p-6">JFK New York</td>
+<td class="p-6">12 Hours</td>
+<td class="p-6 text-[#D32F16]">99.1%</td>
+<td class="p-6"><button class="text-[#D32F16] font-bold border-b-2 border-[#D32F16]">RESERVE SLOT</button></td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-bold text-[#1A1C1C]">ITL-441-SEA</td>
+<td class="p-6">Port of Busan</td>
+<td class="p-6">Rotterdam Europort</td>
+<td class="p-6">28 Days</td>
+<td class="p-6 text-[#D32F16]">96.8%</td>
+<td class="p-6"><button class="text-[#D32F16] font-bold border-b-2 border-[#D32F16]">RESERVE SLOT</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- CTA Section: Strong Functional Block -->
+<section class="bg-[#D32F16] py-32 px-10 relative overflow-hidden">
+<div class="absolute inset-0 diagonal-accent opacity-10"></div>
+<div class="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
+<h2 class="text-white text-6xl md:text-9xl font-black uppercase tracking-tighter leading-none mb-12">
+                    DEPLOY<br/>YOUR FREIGHT.
+                </h2>
+<div class="flex flex-col md:flex-row gap-6 w-full max-w-2xl">
+<button class="flex-1 bg-white text-[#1A1C1C] py-6 px-10 font-black uppercase tracking-tighter text-2xl hover:bg-[#1A1C1C] hover:text-white transition-all">START QUOTING</button>
+<button class="flex-1 border-4 border-white text-white py-6 px-10 font-black uppercase tracking-tighter text-2xl hover:bg-white hover:text-[#D32F16] transition-all">CONSULT ANALYST</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#1A1C1C] border-t-8 border-[#D32F16] grid grid-cols-1 md:grid-cols-2 w-full px-10 py-16 gap-12">
+<div>
+<div class="text-white font-black text-2xl mb-8">ITL</div>
+<p class="font-['Work_Sans'] text-gray-400 text-xs uppercase tracking-widest max-w-sm mb-12 leading-loose">
+                The Kinetic Architect of global logistics. Engineering absolute reliability through modular infrastructure and algorithmic precision.
+            </p>
+<div class="text-gray-500 font-['Work_Sans'] font-medium uppercase tracking-widest text-[10px]">
+                © 2024 ITL LOGISTICS. THE KINETIC ARCHITECT. ALL RIGHTS RESERVED.
+            </div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<h5 class="text-white font-black uppercase text-sm tracking-tighter mb-2">Network</h5>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Global Network</a>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Carrier Portal</a>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Sustainability</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-white font-black uppercase text-sm tracking-tighter mb-2">Legal</h5>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Compliance</a>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Terms of Freight</a>
+<a class="text-gray-400 font-['Work_Sans'] font-medium uppercase tracking-widest text-xs hover:text-[#D32F16] transition-colors duration-150" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

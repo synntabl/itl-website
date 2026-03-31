@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Work+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Inter', sans-serif;
+    @apply uppercase tracking-tight;
+  }
+
+  input, button, select, table {
+    border-radius: 0;
+  }
+}
+
+@layer utilities {
+  .diagonal-accent {
+    background: linear-gradient(45deg, transparent 48%, #D32F16 48%, #D32F16 52%, transparent 52%);
+    background-size: 60px 60px;
+  }
+
+  .technical-label {
+    font-family: 'Work Sans', sans-serif;
+  }
+}
